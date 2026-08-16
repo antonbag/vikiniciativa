@@ -2,23 +2,23 @@ const STORAGE_KEY = 'vikiniciativa';
 const HEROES_STORAGE_KEY = 'vikiniciativa_heroes';
 
 const HERO_CLASSES = [
-    { id: 'beast_tyrant', name: 'Beast Tyrant' },
-    { id: 'berserker', name: 'Berserker' },
-    { id: 'brute', name: 'Brute' },
-    { id: 'cragheart', name: 'Cragheart' },
-    { id: 'doomstalker', name: 'Doomstalker' },
-    { id: 'elementalist', name: 'Elementalist' },
-    { id: 'mindthief', name: 'Mindthief' },
-    { id: 'nightshroud', name: 'Nightshroud' },
-    { id: 'plagueherald', name: 'Plagueherald' },
-    { id: 'quartermaster', name: 'Quartermaster' },
-    { id: 'scoundrel', name: 'Scoundrel' },
-    { id: 'soothsinger', name: 'Soothsinger' },
-    { id: 'spellweaver', name: 'Spellweaver' },
-    { id: 'sunkeeper', name: 'Sunkeeper' },
-    { id: 'tinkerer', name: 'Tinkerer' },
-    { id: 'trance', name: 'Trance' },
-    { id: 'voidwarden', name: 'Voidwarden' }
+    { id: 'beast_tyrant', name: 'Tirano de Bestias (Beast Tyrant)' },
+    { id: 'berserker', name: 'Berserker (Berserker)' },
+    { id: 'brute', name: 'Bruto (Brute)' },
+    { id: 'cragheart', name: 'Corazón de Roca (Cragheart)' },
+    { id: 'doomstalker', name: 'Acechador de Perdición (Doomstalker)' },
+    { id: 'elementalist', name: 'Elementalista (Elementalist)' },
+    { id: 'mindthief', name: 'Ladrón Mental (Mindthief)' },
+    { id: 'nightshroud', name: 'Velo Nocturno (Nightshroud)' },
+    { id: 'plagueherald', name: 'Heraldo de la Peste (Plagueherald)' },
+    { id: 'quartermaster', name: 'Intendente (Quartermaster)' },
+    { id: 'scoundrel', name: 'Bribón (Scoundrel)' },
+    { id: 'soothsinger', name: 'Vaticinadora (Soothsinger)' },
+    { id: 'spellweaver', name: 'Tejedora de Hechizos (Spellweaver)' },
+    { id: 'sunkeeper', name: 'Guardián del Sol (Sunkeeper)' },
+    { id: 'tinkerer', name: 'Inventor (Tinkerer)' },
+    { id: 'trance', name: 'Trance (Trance)' },
+    { id: 'voidwarden', name: 'Guardián del Vacío (Voidwarden)' }
 ];
 
 const state = {
