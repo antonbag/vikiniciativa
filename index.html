@@ -17,7 +17,7 @@
 
     <div class="app-header">
         <button type="button" class="menu-btn" id="menuBtn" aria-haspopup="true" aria-expanded="false" aria-controls="mainMenu" aria-label="Abrir menú">☰</button>
-        <h1><img src="images/vikiniciativa.webp" alt="" class="title-logo">Vikiniciativa</h1>
+        <h1><img src="images/vikiniciativa.webp" alt="Vikiniciativa" class="title-logo"></h1>
     </div>
 
     <section id="viewCombatants" class="view" role="tabpanel" aria-labelledby="tabCombatants">
@@ -62,9 +62,17 @@
     <section id="viewOrder" class="view" role="tabpanel" aria-labelledby="tabOrder" hidden>
 
         <div class="round-row">
-            <span class="round-label">Ronda <strong id="roundNumber">1</strong></span>
-            <button type="button" class="round-new" onclick="startNewRound()">Nueva ronda</button>
+            <div class="round-nav">
+                <button type="button" class="round-nav-btn" id="roundPrevBtn" aria-label="Ver ronda anterior"><i class="fa-solid fa-chevron-left"></i></button>
+                <span class="round-label">Ronda <strong id="roundNumber">1</strong></span>
+                <button type="button" class="round-nav-btn" id="roundNextBtn" aria-label="Ver ronda siguiente"><i class="fa-solid fa-chevron-right"></i></button>
+            </div>
+            <button type="button" class="round-new" id="roundNewBtn" onclick="startNewRound()">Nueva ronda</button>
         </div>
+
+        <p id="roundHistoryNote" class="round-history-note" hidden>
+            <i class="fa-solid fa-clock-rotate-left"></i> Consultando una ronda anterior
+        </p>
 
         <div id="turnNav" class="turn-nav" hidden>
             <button type="button" class="turn-prev" onclick="prevTurn()" aria-label="Turno anterior">◀</button>

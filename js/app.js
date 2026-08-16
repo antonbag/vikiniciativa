@@ -25,7 +25,8 @@ const HERO_CLASSES = [
 const state = {
     characters: [], // { id, name, initiative, side: 'pj' | 'monster' }
     round: 1,
-    activeId: null
+    activeId: null,
+    roundHistory: [] // { round, entries: [{ id, name, side, classId, initiative }] }
 };
 
 const heroState = {
@@ -37,6 +38,7 @@ let addMode = null;
 let lastRemoved = null;
 let undoTimer = null;
 let wakeLock = null;
+let viewingRound = 1;
 
 function heroClassById(classId) {
     return HERO_CLASSES.find(c => c.id === classId) || HERO_CLASSES[0];
@@ -194,10 +196,26 @@ function load() {
             }));
             state.round = Number.isFinite(saved.round) ? saved.round : 1;
             state.activeId = saved.activeId || null;
+            state.roundHistory = Array.isArray(saved.roundHistory)
+                ? saved.roundHistory
+                    .filter(r => Number.isFinite(r.round) && Array.isArray(r.entries))
+                    .map(r => ({
+                        round: r.round,
+                        entries: r.entries.map(c => ({
+                            id: c.id,
+                            name: c.name,
+                            side: c.side === 'pj' ? 'pj' : 'monster',
+                            initiative: c.initiative,
+                            ...(c.classId ? { classId: c.classId } : {})
+                        }))
+                    }))
+                : [];
         }
     } catch {
         // localStorage corrupto o inaccesible: seguimos con estado vacío
     }
+
+    viewingRound = state.round;
 }
 
 document.addEventListener('visibilitychange', () => {
@@ -548,17 +566,25 @@ function getValidTurnOrder() {
         .sort((a, b) => Number(a.initiative) - Number(b.initiative));
 }
 
+function getRoundEntries(round) {
+    if (round === state.round) return getValidTurnOrder();
+    const snapshot = state.roundHistory.find(r => r.round === round);
+    return snapshot ? snapshot.entries : [];
+}
+
 function updateTurnOrder() {
-    const validCharacters = getValidTurnOrder();
+    const isLive = viewingRound === state.round;
+    const entries = getRoundEntries(viewingRound);
 
     const list = document.getElementById('turnOrder');
     list.innerHTML = '';
 
-    validCharacters.forEach(char => {
+    entries.forEach(char => {
         const li = document.createElement('li');
         li.dataset.id = char.id;
         li.className = 'turn-entry entry--' + char.side;
-        if (char.id === state.activeId) li.classList.add('turn-entry--active');
+        if (isLive && char.id === state.activeId) li.classList.add('turn-entry--active');
+        if (!isLive) li.classList.add('turn-entry--readonly');
 
         const icon = char.classId
             ? `<img class="turn-entry-icon" src="${heroIconUrl(char.classId)}" alt="">`
@@ -572,8 +598,8 @@ function updateTurnOrder() {
         list.appendChild(li);
     });
 
-    const hasOrder = validCharacters.length > 0;
-    document.getElementById('turnNav').hidden = !hasOrder;
+    const hasOrder = entries.length > 0;
+    document.getElementById('turnNav').hidden = !hasOrder || !isLive;
     list.hidden = !hasOrder;
     document.getElementById('orderEmptyState').hidden = hasOrder;
 }
@@ -626,9 +652,24 @@ function prevTurn() {
 }
 
 function startNewRound() {
+    const finishedOrder = getValidTurnOrder();
+    if (finishedOrder.length > 0) {
+        state.roundHistory.push({
+            round: state.round,
+            entries: finishedOrder.map(c => ({
+                id: c.id,
+                name: c.name,
+                side: c.side,
+                initiative: c.initiative,
+                ...(c.classId ? { classId: c.classId } : {})
+            }))
+        });
+    }
+
     state.characters.forEach(c => { c.initiative = ''; });
     state.round += 1;
     state.activeId = null;
+    viewingRound = state.round;
 
     renderEntries();
     updateTurnOrder();
@@ -636,8 +677,23 @@ function startNewRound() {
     save();
 }
 
+function viewRound(delta) {
+    const target = viewingRound + delta;
+    if (target < 1 || target > state.round) return;
+
+    viewingRound = target;
+    updateRoundDisplay();
+    updateTurnOrder();
+}
+
 function updateRoundDisplay() {
-    document.getElementById('roundNumber').textContent = state.round;
+    const isLive = viewingRound === state.round;
+
+    document.getElementById('roundNumber').textContent = viewingRound;
+    document.getElementById('roundPrevBtn').disabled = viewingRound <= 1;
+    document.getElementById('roundNextBtn').disabled = isLive;
+    document.getElementById('roundHistoryNote').hidden = isLive;
+    document.getElementById('roundNewBtn').hidden = !isLive;
 }
 
 function toggleMenu(forceOpen) {
@@ -663,6 +719,8 @@ function startNewSession() {
     state.characters = [];
     state.round = 1;
     state.activeId = null;
+    state.roundHistory = [];
+    viewingRound = 1;
 
     hideToast();
     renderEntries();
@@ -694,10 +752,14 @@ document.getElementById('entries').addEventListener('input', handleEntriesInput)
 document.getElementById('entries').addEventListener('click', handleEntriesClick);
 document.getElementById('entries').addEventListener('pointerdown', onEntryPointerDown);
 document.getElementById('turnOrder').addEventListener('click', e => {
+    if (viewingRound !== state.round) return;
     const li = e.target.closest('[data-id]');
     if (!li) return;
     setActive(li.dataset.id);
 });
+
+document.getElementById('roundPrevBtn').addEventListener('click', () => viewRound(-1));
+document.getElementById('roundNextBtn').addEventListener('click', () => viewRound(1));
 
 document.querySelector('.tab-bar').addEventListener('click', e => {
     const btn = e.target.closest('.tab-btn');

@@ -21,14 +21,12 @@ h1 {
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 10px;
 }
 
 .title-logo {
-    width: 36px;
-    height: 36px;
-    border-radius: 50%;
     object-fit: cover;
+  width: 80%;
+  height: auto;
 }
 
 .app-header {
@@ -294,7 +292,27 @@ button:active {
     align-items: center;
     justify-content: space-between;
     gap: 10px;
-    margin-bottom: 16px;
+    margin-bottom: 10px;
+}
+
+.round-nav {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.round-nav-btn {
+    background: transparent;
+    min-width: 32px;
+    min-height: 32px;
+    padding: 4px 8px;
+    font-size: 13px;
+    color: #ccc;
+}
+
+.round-nav-btn:disabled {
+    opacity: 0.3;
+    cursor: default;
 }
 
 .round-label {
@@ -309,10 +327,27 @@ button:active {
     white-space: nowrap;
 }
 
+.round-history-note {
+    text-align: center;
+    color: #e0b64c;
+    opacity: 0.85;
+    font-size: 13px;
+    margin-bottom: 16px;
+}
+
+.turn-entry--readonly {
+    cursor: default;
+    opacity: 0.85;
+}
+
 .turn-nav {
     display: flex;
     gap: 8px;
     margin-bottom: 16px;
+}
+
+.turn-nav[hidden] {
+    display: none;
 }
 
 .turn-nav .turn-prev {
