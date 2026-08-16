@@ -14,11 +14,10 @@ const HERO_CLASSES = [
     { id: 'plagueherald', name: 'Heraldo de la Peste (Plagueherald)' },
     { id: 'quartermaster', name: 'Intendente (Quartermaster)' },
     { id: 'scoundrel', name: 'Bribón (Scoundrel)' },
-    { id: 'soothsinger', name: 'Vaticinadora (Soothsinger)' },
+    { id: 'soothsinger', name: 'Melodiosa (Soothsinger)' },
     { id: 'spellweaver', name: 'Tejedora de Hechizos (Spellweaver)' },
     { id: 'sunkeeper', name: 'Guardián del Sol (Sunkeeper)' },
     { id: 'tinkerer', name: 'Inventor (Tinkerer)' },
-    { id: 'trance', name: 'Trance (Trance)' },
     { id: 'voidwarden', name: 'Guardián del Vacío (Voidwarden)' }
 ];
 
