@@ -7,6 +7,7 @@ const HERO_CLASSES = [
     { id: 'brute', name: 'Bruto (Brute)' },
     { id: 'cragheart', name: 'Corazón de Roca (Cragheart)' },
     { id: 'doomstalker', name: 'Acechador de Perdición (Doomstalker)' },
+    { id: 'demolitionist', name: 'Demoledor (Demolitionist)' },
     { id: 'elementalist', name: 'Elementalista (Elementalist)' },
     { id: 'mindthief', name: 'Ladrón Mental (Mindthief)' },
     { id: 'nightshroud', name: 'Velo Nocturno (Nightshroud)' },
