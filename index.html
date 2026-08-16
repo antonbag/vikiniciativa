@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#1e1e1e">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Vikiniciativa</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+<link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="app-header">
+        <button type="button" class="menu-btn" id="menuBtn" aria-haspopup="true" aria-expanded="false" aria-controls="mainMenu" aria-label="Abrir menú">☰</button>
+        <h1>Vikiniciativa</h1>
+    </div>
+
+    <section id="viewCombatants" class="view" role="tabpanel" aria-labelledby="tabCombatants">
+
+        <div class="add-mode-toggle" role="group" aria-label="Tipo de combatiente a añadir">
+            <button type="button" class="mode-btn" data-mode="hero" aria-pressed="false">
+                <i class="fa-solid fa-crown"></i> Héroes
+            </button>
+            <button type="button" class="mode-btn" data-mode="monster" aria-pressed="false">
+                <i class="fa-solid fa-dragon"></i> Monstruos
+            </button>
+        </div>
+
+        <div id="heroPicker" class="hero-picker" hidden></div>
+        <p id="heroPickerEmpty" class="empty-state" hidden>
+            Todavía no has creado ningún héroe. Ve a Héroes en el menú para crear uno.
+        </p>
+
+        <form class="setup" id="addForm" hidden>
+            <input
+                type="text"
+                id="newName"
+                placeholder="Nombre del monstruo"
+                enterkeyhint="done"
+                autocapitalize="words"
+                autocorrect="off"
+                spellcheck="false"
+                autocomplete="off"
+            >
+            <button type="submit" aria-label="Añadir"><i class="fa-solid fa-plus"></i></button>
+        </form>
+
+        <div id="entries"></div>
+
+        <div class="hint">
+            Los nombres se quedan fijos.<br>
+            Solo cambias las iniciativas cada ronda como un ser humano civilizado.
+        </div>
+
+    </section>
+
+    <section id="viewOrder" class="view" role="tabpanel" aria-labelledby="tabOrder" hidden>
+
+        <div class="round-row">
+            <span class="round-label">Ronda <strong id="roundNumber">1</strong></span>
+            <button type="button" class="round-new" onclick="startNewRound()">Nueva ronda</button>
+        </div>
+
+        <div id="turnNav" class="turn-nav" hidden>
+            <button type="button" class="turn-prev" onclick="prevTurn()" aria-label="Turno anterior">◀</button>
+            <button type="button" class="turn-next" onclick="nextTurn()">Siguiente ▶</button>
+        </div>
+
+        <ul id="turnOrder" hidden></ul>
+
+        <p id="orderEmptyState" class="empty-state">
+            Asigna iniciativas a los combatientes para ver aquí el orden de turno.
+        </p>
+
+    </section>
+
+    <section id="viewHeroes" class="view" role="tabpanel" aria-labelledby="tabOrder" hidden>
+
+        <div class="hero-add-row">
+            <button type="button" onclick="openHeroModal()"><i class="fa-solid fa-plus"></i> Nuevo héroe</button>
+        </div>
+
+        <div id="heroList"></div>
+
+        <p id="heroEmptyState" class="empty-state">
+            Todavía no has creado ningún héroe.
+        </p>
+
+    </section>
+
+</div>
+
+<div id="heroModalBackdrop" class="modal-backdrop" hidden>
+    <div class="modal">
+        <h2 id="heroModalTitle">Nuevo héroe</h2>
+        <form id="heroForm">
+            <label for="heroNameInput">Nombre</label>
+            <input
+                type="text"
+                id="heroNameInput"
+                placeholder="Nombre del héroe"
+                autocapitalize="words"
+                autocorrect="off"
+                spellcheck="false"
+                required
+            >
+
+            <label for="heroClassInput">Clase</label>
+            <select id="heroClassInput"></select>
+
+            <div class="modal-actions">
+                <button type="button" class="modal-cancel" onclick="closeHeroModal()">Cancelar</button>
+                <button type="submit">Guardar</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div id="toast" class="toast" role="status" aria-live="polite">
+    <span class="toast-text"></span>
+    <button type="button" onclick="undoRemove()">Deshacer</button>
+</div>
+
+<div id="menuBackdrop" class="menu-backdrop" hidden></div>
+
+<div id="mainMenu" class="menu-panel" role="menu" aria-label="Menú" hidden>
+    <button type="button" class="menu-item" role="menuitem" onclick="openHeroesView()">Héroes</button>
+    <button type="button" class="menu-item menu-item--danger" role="menuitem" onclick="startNewSession()">Nueva sesión</button>
+</div>
+
+<nav class="tab-bar" role="tablist" aria-label="Vistas">
+    <button type="button" class="tab-btn tab-btn--active" id="tabCombatants" role="tab" aria-selected="true" aria-controls="viewCombatants" data-view="combatants">
+        <i class="fa-solid fa-people-group"></i> Combatientes <span class="tab-badge" id="charCount">0</span>
+    </button>
+    <button type="button" class="tab-btn" id="tabOrder" role="tab" aria-selected="false" aria-controls="viewOrder" data-view="order">
+        <i class="fa-solid fa-list-ol"></i> Orden de turno
+    </button>
+</nav>
+
+<script src="js/app.js"></script>
+
+</body>
+</html>
